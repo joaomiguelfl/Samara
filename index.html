@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samara, me perdoa? ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(180deg,#FF2D55,#FF8FA3,#FFE4EC);font-family:Arial;text-align:center;padding:20px;min-height:100vh;overflow-x:hidden}
+.coracao{position:fixed;top:-20px;font-size:25px;animation:cair 4s linear infinite;z-index:0}
+@keyframes cair{to{transform:translateY(110vh) rotate(360deg)}}
+.caixa{background:white;padding:28px 20px;border-radius:30px;max-width:430px;margin:20px auto;box-shadow:0 15px 40px rgba(0,0,0,.25);position:relative;z-index:1}
+.foto{font-size:85px;animation:pulsar 1.2s infinite}
+@keyframes pulsar{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+h1{color:#FF2D55;font-size:32px;margin:10px 0}
+.sub{color:#666;font-size:16px}
+#frase{font-size:22px;min-height:95px;margin:20px 0;color:#333;line-height:1.4;background:#FFF0F3;padding:18px;border-radius:18px;display:flex;align-items:center;justify-content:center}
+.btn1{background:linear-gradient(90deg,#FF2D55,#FF5E7E);color:white;border:none;padding:18px 30px;border-radius:50px;font-size:21px;font-weight:bold;box-shadow:0 8px 20px rgba(255,45,85,.4);width:100%}
+.motivos{background:linear-gradient(180deg,#FFE4EC,#FFF5F7);padding:18px;border-radius:20px;text-align:left;margin-top:22px;border:2px dashed #FF2D55}
+.motivos h2{color:#FF2D55;font-size:20px;text-align:center;margin-bottom:10px}
+.motivos p{font-size:16px;line-height:1.7;color:#333}
+.pergunta{margin-top:22px;background:#FFF0F3;padding:20px;border-radius:20px}
+.pergunta h2{color:#FF2D55;font-size:24px}
+#sim{background:#22C55E;color:white;border:none;padding:15px 35px;border-radius:50px;font-size:20px;font-weight:bold;margin:15px 5px}
+#nao{background:#999;color:white;border:none;padding:15px 35px;border-radius:50px;font-size:20px;font-weight:bold;margin:15px 5px;position:relative}
+#resposta{font-size:24px;color:#FF2D55;font-weight:bold;min-height:40px;margin-top:10px}
+.final{margin-top:20px;font-size:18px;color:#FF2D55;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="caixa">
+<div class="foto">❤️</div>
+<h1>Samara, me perdoa?</h1>
+<p class="sub">Eu fiz esse site só pra você, meu amor...</p>
+<div id="frase">Clica no botão, que eu tenho muita coisa pra te falar 👇</div>
+<button class="btn1" onclick="mostrar()">💌 CLIQUE AQUI, AMOR</button>
+
+<div class="motivos">
+<h2>💖 Motivos pra você me perdoar</h2>
+<p>
+✨ Eu não quis te magoar, foi sem querer<br>
+✨ Você é a pessoa mais importante da minha vida<br>
+✨ Eu fico muito triste quando você tá brava comigo<br>
+✨ Eu prometo que vou melhorar de verdade<br>
+✨ Eu te amo muito e não quero te perder por nada<br>
+✨ Seu sorriso é a melhor parte do meu dia<br>
+✨ Me perdoa? Eu só quero te ver feliz 🥺
+</p>
+</div>
+
+<div class="pergunta">
+<h2>Você me perdoa? 🥺❤️</h2>
+<button id="sim" onclick="aceitou()">SIM! ❤️</button>
+<button id="nao" onmouseover="fugir()" onclick="fugir()">NÃO 😢</button>
+<div id="resposta"></div>
+</div>
+
+<p class="final">Eu te amo muito, Samara ❤️<br>- João Miguel</p>
+</div>
+<script>
+let frases = [
+"Me perdoa? Eu não quis te magoar, de verdade ❤️",
+"Samara, você é a pessoa mais importante pra mim",
+"Eu fico triste quando você tá brava comigo... 🥺",
+"Prometo que vou melhorar, só não fica longe de mim",
+"Seu sorriso é a melhor parte do meu dia 😍",
+"Eu penso em você o tempo todo, sabia?",
+"Desculpa por tudo, você não merece ficar triste",
+"Você é minha pessoa favorita no mundo inteiro",
+"Posso te dar um abraço apertado? 🤗",
+"Eu te amo muito, Samara. Me perdoa? ❤️",
+"Sem você meu dia fica sem graça...",
+"Você é linda mesmo brava, mas prefiro você sorrindo 😅❤️",
+"Você é meu primeiro pensamento quando acordo",
+"Eu não quero brigar, eu só quero ficar com você"
+];
+let i = 0;
+function mostrar(){
+  document.getElementById("frase").innerHTML = frases[i];
+  i++; if(i>=frases.length){i=0;}
+}
+function fugir(){
+  let b = document.getElementById("nao");
+  b.style.position = "absolute";
+  b.style.left = Math.random()*200+"px";
+  b.style.top = Math.random()*200+"px";
+}
+function aceitou(){
+  document.getElementById("resposta").innerHTML = "EU SABIA! ❤️❤️❤️<br>Eu te amo muito, Samara! Agora me dá um abraço! 🤗";
+  for(let k=0;k<20;k++){
+    let c=document.createElement("div");c.className="coracao";c.innerHTML="❤️";c.style.left=Math.random()*90+"vw";document.body.appendChild(c);setTimeout(()=>c.remove(),4000);
+  }
+}
+setInterval(()=>{
+  let c=document.createElement("div");c.className="coracao";c.innerHTML="💖";c.style.left=Math.random()*90+"vw";c.style.animationDuration=(3+Math.random()*3)+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),6000);
+},800);
+</script>
+</body>
+</html>
